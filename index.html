@@ -31,13 +31,18 @@ label{font-weight:700;display:block}input[type=range]{padding:0;border:0;min-hei
 bdi{unicode-bidi:isolate}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+.js main>section{display:none}
+.js[data-view=home] main>[data-v=home],.js[data-view=coolers] main>[data-v=coolers],.js[data-view=services] main>[data-v=services],.js[data-view=works] main>[data-v=works],.js[data-view=contact] main>[data-v=contact]{display:block}
+</style>
+<script>{const h=document.documentElement;h.classList.add('js');h.dataset.view='home'}</script>
 </head>
 <body>
 
 <style>
 header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);padding:8px max(5vw,16px)}
 header .in{display:flex;align-items:center;gap:22px}header img{height:56px;width:auto}
-nav{display:flex;gap:4px;margin-inline-start:auto}nav a{padding:10px 12px;color:var(--ink);text-decoration:none;font-weight:500;border-radius:8px}nav a:hover{background:var(--sky)}
+nav{display:flex;gap:4px;margin-inline-start:auto}nav a{padding:10px 12px;color:var(--ink);text-decoration:none;font-weight:500;border-radius:8px}nav a:hover{background:var(--sky)}nav a[aria-current]{background:var(--sky);color:var(--deep);font-weight:700}
 header .btn{min-height:44px;padding:6px 18px;font-size:16px}
 #burger{display:none;width:48px;height:48px;border:0;border-radius:12px;background:var(--sky);color:var(--deep);padding:0;cursor:pointer}#burger svg{display:block;margin:auto}
 @media(max-width:900px){header .in{gap:10px}header .btn{margin-inline-start:auto;order:1}#burger{display:block;order:2}
@@ -64,17 +69,26 @@ nav a{padding:13px 4px;font-size:18px;border-radius:0;border-top:1px solid var(-
 @media(max-width:480px){.ctl{padding:12px 14px;gap:4px 16px}.acts .btn{flex:1 1 100%}}
 </style>
 <header><div class="in">
-<a href="#top" aria-label="AirPlus، أعلى الصفحة"><img src="img/logo.webp" alt="شعار AirPlus" width="360" height="354"></a>
+<a href="#home" aria-label="AirPlus، أعلى الصفحة"><img src="img/logo.webp" alt="شعار AirPlus" width="360" height="354"></a>
 <button id="burger" type="button" aria-expanded="false" aria-controls="nv" aria-label="قائمة الأقسام"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path id="bars" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-<nav id="nv" aria-label="أقسام الصفحة"><a href="#hp15"><b>مكيف 15 حصان</b></a><a href="#services">الخدمات</a><a href="#calc">احسب المقاس</a><a href="#models">موديلات أخرى</a><a href="#meta">أعمالنا</a><a href="#faq">الأسئلة</a></nav>
+<nav id="nv" aria-label="أقسام الموقع"><a href="#home">الرئيسية</a><a href="#hp15">المكيفات</a><a href="#services">الخدمات</a><a href="#works">أعمالنا</a><a href="#faq">الأسئلة</a></nav>
 <a class="btn" href="#book">اطلب معاينة</a>
 </div></header>
 <main id="top">
-<section class="hero"><div class="in">
+<style>
+.try{grid-column:1/-1;border:0!important}.try summary{font-size:16px;padding:8px 0;color:var(--blue)}.try>div{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px}.try small{grid-column:1/-1}
+.qk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.qk a{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--sky);color:var(--ink);text-decoration:none}.qk img{width:100%;aspect-ratio:3/2;object-fit:cover}.qk img.c{object-fit:contain;padding:14px;background:#d6ecfb}
+.qk span{padding:16px 20px 20px}.qk b{display:block;font-size:22px;font-weight:800;color:var(--deep)}.qk a:hover b{text-decoration:underline}
+.q4{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:28px}
+@media(max-width:1000px){.q4{grid-template-columns:1fr 1fr}.q4 a:last-child{grid-column:1/-1}.q4 a:last-child img{aspect-ratio:5/2}}
+@media(max-width:700px){.qk{gap:12px}.qk:not(.q4){grid-template-columns:minmax(0,1fr)}.qk:not(.q4) a{flex-direction:row;align-items:center}.qk:not(.q4) img{flex:0 0 112px;width:112px;height:112px;aspect-ratio:1}.qk span{padding:12px 16px;font-size:16px;line-height:1.5}.q4 span{padding:10px 12px 14px;font-size:15px}.qk b{font-size:20px}.q4 b{font-size:17px}}
+</style>
+<section class="hero" id="home" data-v="home"><div class="in">
 <div>
 <h1>مكيف صحراوي 15 حصان للمستودعات والمصانع</h1>
-<p>أقوى مكيف من AirPlus، نورّده في الرياض ونرفعه على الحامل ونوصله بمجاري الهواء.</p>
-<div class="acts"><a class="btn" data-wa="السلام عليكم، أرغب في عرض سعر لمكيف AirPlus الصحراوي 15 حصان." href="https://wa.me/966571016163" target="_blank" rel="noopener">اطلب سعر الـ 15 حصان</a><a class="btn ghost" href="#hp15">شاهد المكيف والتركيب</a></div>
+<p>حل تبريد متكامل للمساحات الكبيرة، يشمل التوريد والتركيب وتمديد مجاري الهواء، من المعاينة حتى التشغيل.</p>
+<div class="acts"><a class="btn" data-wa="السلام عليكم، أرغب في عرض سعر لمكيف AirPlus الصحراوي 15 حصان." href="https://wa.me/966560243824" target="_blank" rel="noopener">اطلب سعر الـ 15 حصان</a><a class="btn ghost" href="#hp15">شاهد المكيف والتركيب</a></div>
 </div>
 <div>
 <div class="scene"><div class="stage"><canvas id="back" aria-hidden="true"></canvas>
@@ -82,11 +96,16 @@ nav a{padding:13px 4px;font-size:18px;border-radius:0;border-top:1px solid var(-
 <canvas id="air" aria-hidden="true"></canvas>
 <div class="t tin">هواء خارجي<b id="tin">45°</b></div><div class="t tout">هواء خارج<b id="tout">27°</b></div></div>
 <div class="ctl"><div class="flow" role="group" aria-label="اتجاه الهواء"><button type="button" id="fo" aria-pressed="true">خروج الهواء</button><button type="button" id="fi" aria-pressed="false">دخول الهواء</button></div>
-<div><label for="temp">حرارة الجو <bdi id="tv">45°</bdi></label><input type="range" id="temp" min="30" max="50" value="45"></div>
+<details class="try"><summary>جرّب حرارة الجو والرطوبة</summary><div><div><label for="temp">حرارة الجو <bdi id="tv">45°</bdi></label><input type="range" id="temp" min="30" max="50" value="45"></div>
 <div><label for="hum">الرطوبة <bdi id="hv">12%</bdi></label><input type="range" id="hum" min="5" max="60" value="12"></div>
-<small>حرّك المؤشرين وشاهد الفرق: كلما كان الجو أجف، كان التبريد أقوى. القيمة تقديرية بافتراض كفاءة تبخير 80%.</small>
+<small>حرّك المؤشرين وشاهد الفرق: كلما كان الجو أجف، كان التبريد أقوى. القيمة تقديرية بافتراض كفاءة تبخير 80%.</small></div></details>
 </div></div></div>
 </div></section>
+<section class="band" id="quick" data-v="home"><div class="in"><div class="qk">
+<a href="#hp15"><img class="c" src="img/h15.webp" alt="" width="661" height="737" loading="lazy"><span><b>المكيفات</b>المكيف 15 حصان وبقية الموديلات وحاسبة المقاس.</span></a>
+<a href="#services"><img src="img/d1.webp" alt="" width="1100" height="825" loading="lazy"><span><b>الخدمات</b>تمديد وتركيب وصيانة وكاتم صوت ومراوح شفط.</span></a>
+<a href="#works"><img src="img/m4.webp" alt="" width="1350" height="900" loading="lazy"><span><b>أعمالنا</b>صور وفيديو من مشاريعنا في الرياض ومكة المكرمة.</span></a>
+</div></div></section>
 
 <style>
 .hp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:28px;align-items:center}
@@ -97,7 +116,7 @@ nav a{padding:13px 4px;font-size:18px;border-radius:0;border-top:1px solid var(-
 .lift video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;background:#000;display:block}.lift ol{padding-inline-start:22px;margin:16px 0 24px}.lift li{padding:5px 0}
 @media(max-width:760px){.hp,.lift{grid-template-columns:minmax(0,1fr)}.lift video{max-width:300px;margin:auto}}
 </style>
-<section class="band" id="hp15"><div class="in">
+<section class="band" id="hp15" data-v="coolers"><div class="in">
 <h2>المكيف 15 حصان: القوة الأكبر في مكيفات AirPlus</h2><p class="lead">اختيارنا للمستودعات والمصانع والورش الكبيرة. اختر الجهة التي تريد رؤيتها.</p>
 <div class="hp"><div class="view"><img id="hi" src="img/h15.webp" alt="المكيف 15 حصان"><div class="tabs" id="ht" role="group" aria-label="زاوية صورة المكيف 15 حصان"></div></div>
 <div><h3>قوة المحرك مقارنة بموديلاتنا</h3><div class="pw">
@@ -123,7 +142,7 @@ nav a{padding:13px 4px;font-size:18px;border-radius:0;border-top:1px solid var(-
 .svc .g{background:#e3f4e6}.svc h3{font-size:24px;font-weight:800}
 @media(max-width:680px){.svc,.svc .big{grid-template-columns:minmax(0,1fr)}.svc .big img{width:200px}.sw button{flex:1}}
 </style>
-<section class="band" id="services"><div class="in">
+<section class="band" id="services" data-v="services"><div class="in">
 <h2>من اختيار المكيف إلى تنظيفه كل موسم</h2>
 <div class="svc">
 <article class="big"><div><h3>تمديد مجاري الهواء</h3><p>نوصل الهواء البارد من المكيف في الخارج إلى داخل المبنى، ونوزّعه على المخارج بحسب تقسيم المكان. موديلات AirPlus متوافقة مع أنظمة مجاري الهواء.</p><a href="#book" data-s="تمديد مجاري هواء">اطلب معاينة للتمديد</a></div><img class="ph" src="img/d1.webp" alt="مجرى هواء أبيض ينتهي بشبك توزيع عريض داخل مستودع" width="1100" height="825" loading="lazy"></article>
@@ -151,7 +170,7 @@ nav a{padding:13px 4px;font-size:18px;border-radius:0;border-top:1px solid var(-
 .r .n{font-size:clamp(38px,6vw,60px);font-weight:800;line-height:1.1}.r dl{margin:0;display:grid;gap:8px}.r dl div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #ffffff44;padding-top:8px}.r dd{margin:0;font-weight:700}.r .btn{margin-top:auto}.r small{font-size:14px;line-height:1.6}
 @media(max-width:760px){.calc{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="calc"><div class="in">
+<section class="band" id="calc" data-v="coolers"><div class="in">
 <h2>كم مكيفًا يحتاج مكانك؟</h2><p class="lead">أدخل أبعاد المكان واحصل على ترشيح مبدئي من موديلاتنا.</p>
 <div class="calc"><div class="q">
 <div class="row"><div><label for="len">الطول بالمتر</label><input id="len" type="number" inputmode="decimal" min="1" max="500" value="20"></div><div><label for="wid">العرض بالمتر</label><input id="wid" type="number" inputmode="decimal" min="1" max="500" value="15"></div></div>
@@ -160,7 +179,7 @@ nav a{padding:13px 4px;font-size:18px;border-radius:0;border-top:1px solid var(-
 </div><div class="r" aria-live="polite"><p>الترشيح المبدئي</p><p class="n" id="rn">1 × AP15-03</p>
 <dl><div><dt>مساحة المكان</dt><dd id="ra">300 م²</dd></div><div><dt>إجمالي تدفق الهواء</dt><dd id="rf">15,000 م³/ساعة</dd></div><div><dt>التغطية حسب الكتالوج</dt><dd id="rc">حتى 350 م²</dd></div></dl>
 <small id="rh">الحساب مبني على تغطية الكتالوج، مع زيادة للأسقف الأعلى من 4 أمتار وللأماكن الحارة. المقاس النهائي يحدده الفني بعد المعاينة.</small>
-<a class="btn" id="cwa" href="https://wa.me/966571016163" target="_blank" rel="noopener">أرسل النتيجة عبر واتساب</a></div></div>
+<a class="btn" id="cwa" href="https://wa.me/966560243824" target="_blank" rel="noopener">أرسل النتيجة عبر واتساب</a></div></div>
 <p id="big" style="margin-top:20px;font-weight:700;font-size:19px" hidden>مساحتك كبيرة: <a href="#hp15">اطلب مقارنة هذا العدد مع المكيف 15 حصان</a>.</p>
 </div></section>
 
@@ -173,12 +192,20 @@ nav a{padding:13px 4px;font-size:18px;border-radius:0;border-top:1px solid var(-
 .spec{margin:22px 0;display:grid;grid-template-columns:1fr 1fr;gap:0 28px}.spec div{border-top:1px solid var(--line);padding:10px 0}.spec dt{color:var(--mut);font-size:15px}.spec dd{margin:0;font-weight:700}
 @media(max-width:760px){.mod{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="models"><div class="in">
+<section class="band" id="models" data-v="coolers"><div class="in">
 <h2>موديلات للمساحات الأصغر</h2><p class="lead">أربعة موديلات بهيكل من الألياف الزجاجية، وفلتر غبار، ومستوى صوت حتى 65 ديسيبل حسب الكتالوج.</p>
 <div class="tabs" id="mt" role="group" aria-label="الموديلات"></div>
 <div class="mod"><div class="view"><img id="vi" src="img/out.webp" alt="المكيف من جهة مخرج الهواء"><div class="tabs" id="vt" role="group" aria-label="زاوية الصورة"></div></div>
-<div><h3 id="mn" style="font-size:30px;font-weight:800"></h3><p id="md"></p><div id="mb"></div><dl class="spec" id="ms"></dl><a class="btn" id="mwa" href="https://wa.me/966571016163" target="_blank" rel="noopener">اسأل عن السعر</a></div></div>
+<div><h3 id="mn" style="font-size:30px;font-weight:800"></h3><p id="md"></p><div id="mb"></div><dl class="spec" id="ms"></dl><a class="btn" id="mwa" href="https://wa.me/966560243824" target="_blank" rel="noopener">اسأل عن السعر</a></div></div>
 </div></section>
+
+<section class="band" id="works" data-v="works" style="padding-bottom:20px"><div class="in"><h2>أعمالنا</h2><p class="lead">اختر المشروع لمشاهدة صوره.</p><div class="qk q4">
+<a href="#meta"><img src="img/m4.webp" alt="" width="1350" height="900" loading="lazy"><span><b>مصنع ميتا</b>مكيفات ومراوح وصرف أمطار</span></a>
+<a href="#k4"><img src="img/k1.webp" alt="" width="1400" height="933" loading="lazy"><span><b>مستودع K4G</b>مكيفات ومراوح شفط</span></a>
+<a href="#dar"><img src="img/b1.webp" alt="" width="1400" height="933" loading="lazy"><span><b>الدار البيضاء</b>مستودعات في الرياض</span></a>
+<a href="#makkah"><img src="img/mk1.webp" alt="" width="1300" height="867" loading="lazy"><span><b>مكة المكرمة</b>رفع وتركيب ليلي في حي الزايدي</span></a>
+<a href="#work"><img src="img/p1.webp" alt="" width="1280" height="960" loading="lazy"><span><b>صور التركيب</b>المكيف 15 حصان</span></a>
+</div></div></section>
 
 <style>
 #meta{background:var(--sky)}.meta{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(16px,2.4vw,28px);margin-top:28px}
@@ -188,7 +215,7 @@ nav a{padding:13px 4px;font-size:18px;border-radius:0;border-top:1px solid var(-
 .mph{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.8vw,20px);margin:26px 0 28px}.mph img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block}
 @media(max-width:760px){.meta{grid-template-columns:minmax(0,1fr)}.meta figure{order:-1}.meta figure img{flex:none;height:auto;aspect-ratio:3/2}.meta video{max-width:250px;margin:auto}.mph{grid-template-columns:1fr 1fr}#meta figcaption{font-size:15px}#meta .btn{width:100%}}
 </style>
-<section class="band" id="meta"><div class="in">
+<section class="band" id="meta" data-v="works"><div class="in">
 <h2>من مشاريعنا: مصنع ميتا لمفاتيح التشغيل</h2><p class="lead">في موقع META بالرياض نفذنا ثلاثة أعمال بين سبتمبر ونوفمبر 2025: مكيفات صحراوية على السطح، ومراوح شفط، وتمديدات لصرف مياه الأمطار.</p>
 <div class="meta"><video id="mv" src="img/meta.mp4" poster="img/meta.jpg" muted loop playsinline controls preload="none" aria-label="رفع مكيف صحراوي بالونش في موقع مصنع ميتا"></video>
 <figure><img src="img/m4.webp" alt="صف طويل من المكيفات الصحراوية البيضاء مركب على سطح المصنع" width="1350" height="900" loading="lazy"><figcaption><b>المكيفات في مكانها على السطح</b>صف من المكيفات على قواعد حديدية فوق سطح المصنع.</figcaption></figure>
@@ -204,9 +231,10 @@ nav a{padding:13px 4px;font-size:18px;border-radius:0;border-top:1px solid var(-
 
 <style>
 .kg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin:28px 0}.kg figure{margin:0}.kg img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:16px;display:block}.kg figcaption{margin-top:10px;line-height:1.55}.kg figcaption b{display:block}
-@media(max-width:760px){.kg figure:first-child,.kg figure:last-child{grid-column:1/-1}.kg figcaption{font-size:15px}#k4 .btn,#dar .btn{width:100%}}
+.mkv{margin-top:26px}#makkah figcaption{margin-top:10px;line-height:1.55}#makkah figcaption b{display:block}
+@media(max-width:760px){.kg figure:first-child,.kg figure:last-child{grid-column:1/-1}.kg figcaption{font-size:15px}#k4 .btn,#dar .btn,#makkah .btn{width:100%}}
 </style>
-<section class="band" id="k4"><div class="in">
+<section class="band" id="k4" data-v="works"><div class="in">
 <h2>مستودع K4G: مكيفات ومراوح شفط</h2><p class="lead">ركّبنا المكيفات على حوامل خارج المستودع ووصلناها بمخارج هواء في الداخل، ومعها مراوح شفط على الجدران لإخراج الهواء.</p>
 <div class="kg">
 <figure><img src="img/k1.webp" alt="مكيفان صحراويان على حوامل حديدية بجوار مبنى مستودع" width="1400" height="933" loading="lazy"><figcaption><b>المكيفات على الحوامل</b>خارج المبنى، من غير أن تأخذ مساحة من المستودع.</figcaption></figure>
@@ -217,7 +245,7 @@ nav a{padding:13px 4px;font-size:18px;border-radius:0;border-top:1px solid var(-
 <a class="btn" href="#book" data-s="مراوح شفط">اطلب مكيفات ومراوح لمستودعك</a>
 </div></section>
 
-<section class="band" id="dar" style="background:var(--sky)"><div class="in">
+<section class="band" id="dar" data-v="works" style="background:var(--sky)"><div class="in">
 <h2>مستودعات الدار البيضاء في الرياض</h2><p class="lead">أكثر من مستودع في المنطقة، من تجهيز الحامل ورفع المكيف إلى توصيل مخرج الهواء في الداخل.</p>
 <div class="kg">
 <figure><img src="img/b1.webp" alt="مكيف AirPlus على حامل حديدي بجوار بوابة مستودع مواد غذائية" width="1400" height="933" loading="lazy"><figcaption><b>مستودع مواد غذائية</b>المكيف على حامل بجوار البوابة.</figcaption></figure>
@@ -228,12 +256,24 @@ nav a{padding:13px 4px;font-size:18px;border-radius:0;border-top:1px solid var(-
 <a class="btn" href="#book" data-s="شراء مكيف 15 حصان">اطلب معاينة في منطقتك</a>
 </div></section>
 
+<section class="band" id="makkah" data-v="works"><div class="in">
+<h2>مكة المكرمة: حي الزايدي</h2><p class="lead">رفع مكيف صحراوي بالونش ليلًا وتركيبه في موقع شركة وارد الجزيرة للتجارة، أبريل 2025.</p>
+<div class="meta"><video id="kv" src="img/mk.mp4" poster="img/mk.jpg" muted loop playsinline controls preload="none" aria-label="رفع مكيف صحراوي بالونش ليلًا في مكة المكرمة"></video>
+<figure><img src="img/mk1.webp" alt="مكيف صحراوي مغلف في مكانه على الحامل ليلًا" width="1300" height="867" loading="lazy"><figcaption><b>المكيف في مكانه</b>بعد الرفع والتثبيت، وقبل إزالة التغليف.</figcaption></figure>
+</div>
+<div class="kg mkv">
+<figure><img src="img/mk2.webp" alt="مكيف صحراوي على السطح خلف لافتة شركة وارد الجزيرة للتجارة" width="1200" height="800" loading="lazy"><figcaption><b>المكيف أعلى المبنى</b>خلف لافتة الشركة بعد التركيب.</figcaption></figure>
+<figure><img src="img/mk3.webp" alt="وصلة أنبوب ماء على خزان أبيض" width="1200" height="800" loading="lazy"><figcaption><b>توصيل المياه</b>تمديد خط المياه في الموقع.</figcaption></figure>
+</div>
+<a class="btn" href="#book" data-s="تركيب مكيف">اطلب معاينة لموقعك</a>
+</div></section>
+
 <style>
 #work{background:var(--deep);color:#fff}.gh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}.gh div{display:flex;gap:10px}
 .gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:26px;padding-bottom:14px}
 .gal figure{margin:0;flex:0 0 auto;scroll-snap-align:center;max-width:86vw}.gal img{height:clamp(300px,42vw,460px);width:auto;max-width:86vw;object-fit:cover;border-radius:16px}.gal figcaption{margin-top:8px;font-weight:500}
 </style>
-<section class="band" id="work"><div class="in">
+<section class="band" id="work" data-v="works"><div class="in">
 <div class="gh"><h2>صور من تركيب المكيفات</h2><div><button class="btn ghost" id="gp" type="button">السابق</button><button class="btn ghost" id="gn" type="button">التالي</button></div></div>
 <div class="gal" id="gal" tabindex="0" role="region" aria-label="معرض الصور">
 <figure><img src="img/g1.webp" alt="مكيف AirPlus 15 حصان على حامل حديدي بجوار مبنى" width="1280" height="960" loading="lazy"><figcaption>مكيف 15 حصان على الحامل</figcaption></figure>
@@ -251,19 +291,19 @@ form{background:#fff;border-radius:20px;padding:clamp(18px,3vw,32px);display:gri
 .tel{list-style:none;padding:0;margin:20px 0}.tel li{border-top:1px solid #a9d3b2;padding:12px 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}.tel b{font-size:26px;margin-inline-end:auto}.tel a{padding:10px 2px;font-weight:700;color:#125c26}
 @media(max-width:800px){.bk{grid-template-columns:minmax(0,1fr)}}@media(max-width:460px){form{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="book"><div class="in bk">
+<section class="band" id="book" data-v="contact"><div class="in bk">
 <form id="f"><h2 class="w" style="font-size:30px">اطلب المعاينة</h2>
 <div><label for="nm">الاسم</label><input id="nm" autocomplete="name"></div>
 <div><label for="ds">الحي في الرياض</label><input id="ds"></div>
 <div><label for="sv">الخدمة</label><select id="sv"><option>شراء مكيف 15 حصان</option><option>شراء موديل آخر</option><option>تركيب مكيف</option><option>تمديد مجاري هواء</option><option>كاتم صوت</option><option>مراوح شفط</option><option>تمديدات صرف الأمطار</option><option>صيانة</option><option>تنظيف</option></select></div>
 <div><label for="dy">الموعد المناسب</label><select id="dy"><option>أقرب وقت</option><option>صباحًا</option><option>عصرًا</option><option>مساءً</option></select></div>
 <div class="w"><label for="nt">تفاصيل إضافية (اختياري)</label><textarea id="nt" rows="2"></textarea></div>
-<div class="w"><label for="to">أرسل إلى الرقم</label><select id="to"><option value="966571016163">0571016163</option><option value="966572991990">0572991990</option><option value="966560243824">0560243824</option></select></div>
+<div class="w"><label for="to">أرسل إلى الرقم</label><select id="to"><option value="966560243824">0560243824</option><option value="966571016163">0571016163</option><option value="966572991990">0572991990</option></select></div>
 <div class="w"><p style="font-weight:700">نص الرسالة</p><p class="pre" id="pv"></p></div>
-<div class="w acts"><a class="btn" id="fwa" href="https://wa.me/966571016163" target="_blank" rel="noopener">افتح الرسالة في واتساب</a><button class="btn" id="cp" type="button">انسخ الرسالة</button></div>
+<div class="w acts"><a class="btn" id="fwa" href="https://wa.me/966560243824" target="_blank" rel="noopener">افتح الرسالة في واتساب</a><button class="btn" id="cp" type="button">انسخ الرسالة</button></div>
 </form>
 <div><h2 style="font-size:30px">أو تواصل مباشرة</h2><ul class="tel" id="tel"></ul>
-<p>الرياض، كعب بن زهير</p><p><a href="mailto:support@sohoolalrowad.com">support@sohoolalrowad.com</a></p>
+<p>الرياض، كعب بن زهير</p><p><a href="mailto:support@sohoolalrowad.com">support@sohoolalrowad.com</a></p><p><a href="https://www.facebook.com/profile.php?id=61573997579413" target="_blank" rel="noopener">صفحتنا على فيسبوك</a></p>
 <p style="margin-top:22px;font-weight:700">ما الذي يحدث بعد الرسالة؟</p><p>نحدد معك موعد المعاينة، ثم نقيس المكان ونقترح الموديل ومسار التمديد، وبعد اتفاقك على العرض يبدأ التنفيذ.</p></div>
 </div></section>
 
@@ -272,7 +312,7 @@ form{background:#fff;border-radius:20px;padding:clamp(18px,3vw,32px);display:gri
 footer{background:var(--ink);color:#fff;padding:34px max(5vw,16px) 100px}footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}footer a{color:#fff}
 .fl{position:fixed;bottom:16px;inset-inline-end:16px;z-index:15;box-shadow:0 6px 18px #0003;transition:opacity .2s}.fl.off{opacity:0;visibility:hidden}@media print{.fl,header{display:none}}
 </style>
-<section class="band" id="faq"><div class="in"><h2 style="margin-bottom:24px">أسئلة تتكرر قبل الشراء</h2>
+<section class="band" id="faq" data-v="contact"><div class="in"><h2 style="margin-bottom:24px">أسئلة تتكرر قبل الشراء</h2>
 <details open><summary>هل يناسب المكيف الصحراوي جو الرياض؟</summary><p>نعم، فهو يبرّد بتبخير الماء ويعمل أفضل كلما كان الجو أجف. في الأيام الرطبة يقل فرق الحرارة، ويمكنك تجربة ذلك بمؤشر الرطوبة أعلى الصفحة.</p></details>
 <details><summary>هل أحتاج إلى فتح نافذة؟</summary><p>نعم، يحتاج المكان إلى منفذ يخرج منه الهواء. المكيف يُدخل هواءً جديدًا باستمرار، وإغلاق المكان يرفع الرطوبة ويضعف التبريد.</p></details>
 <details><summary>هل يمكن تقليل صوت المكيف؟</summary><p>نعم، بتركيب كاتم صوت على مجرى الهواء. يخفف الصوت الواصل إلى المكان عبر المجرى، ونحدد مقاسه وموقعه في المعاينة بحسب حجم المكيف وطول المجرى.</p></details>
@@ -298,13 +338,13 @@ footer{background:var(--ink);color:#fff;padding:34px max(5vw,16px) 100px}footer 
 }
 @media(max-width:350px){.hero .acts{flex-wrap:wrap}.hero .acts .btn{flex:1 1 100%}.ctl{grid-template-columns:minmax(0,1fr)}#mt button{font-size:13px}.tel li{flex-wrap:wrap}.tel b{width:100%}header .btn{padding:6px 12px}}
 </style>
-<footer><div class="in"><p><b>AirPlus</b> للمكيفات الصحراوية ومجاري الهواء، الرياض</p><p><a href="#top">العودة إلى الأعلى</a></p></div></footer>
-<a class="btn fl off" id="fl" data-wa="السلام عليكم، أرغب في الاستفسار عن مكيف AirPlus الصحراوي 15 حصان." href="https://wa.me/966571016163" target="_blank" rel="noopener">واتساب</a>
-<div class="dock off" id="dock"><a href="tel:+966571016163">اتصال</a><a class="g" data-wa="السلام عليكم، أرغب في الاستفسار عن مكيف AirPlus الصحراوي 15 حصان." href="https://wa.me/966571016163" target="_blank" rel="noopener">واتساب</a><a href="#book">اطلب معاينة</a></div>
+<footer><div class="in"><p><b>AirPlus</b> للمكيفات الصحراوية ومجاري الهواء، الرياض</p><p><a href="https://www.facebook.com/profile.php?id=61573997579413" target="_blank" rel="noopener">فيسبوك</a></p><p><a href="#top">العودة إلى الأعلى</a></p></div></footer>
+<a class="btn fl off" id="fl" data-wa="السلام عليكم، أرغب في الاستفسار عن مكيف AirPlus الصحراوي 15 حصان." href="https://wa.me/966560243824" target="_blank" rel="noopener">واتساب</a>
+<div class="dock off" id="dock"><a href="tel:+966560243824">اتصال</a><a class="g" data-wa="السلام عليكم، أرغب في الاستفسار عن مكيف AirPlus الصحراوي 15 حصان." href="https://wa.me/966560243824" target="_blank" rel="noopener">واتساب</a><a href="#book">اطلب معاينة</a></div>
 
 <script>
 {
-const $=i=>document.getElementById(i), W='966571016163', wa=(t,n=W)=>`https://wa.me/${n}?text=${encodeURIComponent(t)}`, nf=n=>n.toLocaleString('en-US');
+const $=i=>document.getElementById(i), W='966560243824', wa=(t,n=W)=>`https://wa.me/${n}?text=${encodeURIComponent(t)}`, nf=n=>n.toLocaleString('en-US');
 document.querySelectorAll('[data-wa]').forEach(a=>a.href=wa(a.dataset.wa));
 
 /* محاكاة التبريد: حرارة البصيلة الرطبة بمعادلة Stull وكفاءة تبخير 80% */
@@ -373,7 +413,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('header'))menu(false)
 const X=[['h15','الواجهة والجانب'],['v15a','مخرج الهواء'],['v15b','باب الصيانة'],['v15c','فتحات السحب']];
 $('ht').innerHTML=X.map((x,i)=>`<button type="button" aria-pressed="${!i}">${x[1]}</button>`).join('');
 [...$('ht').children].forEach((b,i)=>b.onclick=()=>{$('hi').src=`img/${X[i][0]}.webp`;$('hi').alt='المكيف 15 حصان: '+X[i][1];[...$('ht').children].forEach((c,k)=>c.setAttribute('aria-pressed',k===i))});
-if(!still){const vo=new IntersectionObserver(l=>l.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.4});vo.observe($('lv'));vo.observe($('mv'))}
+if(!still){const vo=new IntersectionObserver(l=>l.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.4});vo.observe($('lv'));vo.observe($('mv'));vo.observe($('kv'))}
 
 /* الحاسبة: الزيادات للارتفاع وطبيعة المكان افتراضات قابلة للتعديل */
 const pick=(area,ht,use)=>{const e=area*Math.max(1,ht/4)*use;
@@ -399,11 +439,20 @@ const form=()=>{const g=i=>$(i).value.trim();
 $('f').oninput=form;$('f').onsubmit=e=>e.preventDefault();form();
 $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(msg);$('cp').textContent='تم النسخ'}catch{$('cp').textContent='حدد النص وانسخه'}setTimeout(()=>$('cp').textContent='انسخ الرسالة',2000)};
 document.querySelectorAll('[data-s]').forEach(a=>a.addEventListener('click',()=>{$('sv').value=a.dataset.s;form()}));
-$('tel').innerHTML=['0571016163','0572991990','0560243824'].map(n=>`<li><b dir="ltr">${n}</b><a href="${wa('السلام عليكم','966'+n.slice(1))}" target="_blank" rel="noopener">واتساب</a><a href="tel:+966${n.slice(1)}">اتصال</a></li>`).join('');
+$('tel').innerHTML=['0560243824','0571016163','0572991990'].map(n=>`<li><b dir="ltr">${n}</b><a href="${wa('السلام عليكم','966'+n.slice(1))}" target="_blank" rel="noopener">واتساب</a><a href="tel:+966${n.slice(1)}">اتصال</a></li>`).join('');
 
 /* زر واتساب العائم يختفي فوق واجهة الصفحة وقسم الطلب */
 const seen=new Set(),fo=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));for(const i of ['fl','dock'])$(i).classList.toggle('off',seen.size>0)});
 fo.observe(document.querySelector('.hero'));fo.observe($('book'));
+
+/* التبويبات: كل رابط داخلي يفتح التبويب الذي فيه القسم */
+const root=document.documentElement,FIRST={home:'home',coolers:'hp15',services:'services',works:'works',contact:'book'};
+const tab=(id,jump=true)=>{const el=$(id)||$('home'),v=(el.closest('[data-v]')||$('home')).dataset.v,same=root.dataset.view===v;root.dataset.view=v;
+  document.querySelectorAll('#nv a').forEach(a=>{const t=$(a.hash.slice(1));t&&t.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  if(!jump)return;const b=same&&!still?'smooth':'instant';FIRST[v]===id||!$(id)?scrollTo({top:0,behavior:b}):el.scrollIntoView({behavior:b})};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();const id=a.getAttribute('href').slice(1);
+  if(id==='top')return scrollTo({top:0,behavior:still?'instant':'smooth'});tab(id);try{history.pushState(null,'','#'+id)}catch{}});
+addEventListener('popstate',()=>tab(location.hash.slice(1)||'home'));tab(location.hash.slice(1)||'home',!!location.hash);addEventListener('load',()=>location.hash&&tab(location.hash.slice(1)));
 
 /* المعرض */
 const G=$('gal'),figs=[...G.children];
