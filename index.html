@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-S2G72SRWWH"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments)}
+gtag('js',new Date());
+gtag('config','G-S2G72SRWWH');
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>مكيفات صحراوية في الرياض: بيع وتركيب وصيانة | AirPlus</title>
@@ -320,7 +328,7 @@ form{background:#fff;border-radius:20px;padding:clamp(18px,3vw,32px);display:gri
 <div class="w"><label for="nt">تفاصيل إضافية (اختياري)</label><textarea id="nt" rows="2"></textarea></div>
 <div class="w"><label for="to">أرسل إلى الرقم</label><select id="to"><option value="966560243824">0560243824</option><option value="966571016163">0571016163</option><option value="966572991990">0572991990</option></select></div>
 <div class="w"><p style="font-weight:700">نص الرسالة</p><p class="pre" id="pv"></p></div>
-<div class="w acts"><a class="btn" id="fwa" href="https://wa.me/966560243824" target="_blank" rel="noopener">افتح الرسالة في واتساب</a><button class="btn" id="cp" type="button">انسخ الرسالة</button></div>
+<div class="w acts"><button class="btn" id="fwa" type="button">افتح الرسالة في واتساب</button><button class="btn" id="cp" type="button">انسخ الرسالة</button></div>
 </form>
 <div><h2 style="font-size:30px">أو تواصل مباشرة</h2><ul class="tel" id="tel"></ul>
 <p>7644 شارع كعب بن زهير، حي السويدي، الرياض</p><p><a href="mailto:support@sohoolalrowad.com">support@sohoolalrowad.com</a></p><p><a href="https://www.facebook.com/profile.php?id=61573997579413" target="_blank" rel="noopener">صفحتنا على فيسبوك</a></p>
@@ -455,8 +463,12 @@ try{const s=JSON.parse(localStorage.getItem('airplus')||'{}');F.forEach(i=>{if(s
 let msg='';
 const form=()=>{const g=i=>$(i).value.trim();
   msg=['السلام عليكم، أرغب في طلب معاينة من AirPlus.',g('nm')&&'الاسم: '+g('nm'),'الخدمة: '+g('sv'),g('ds')&&'الموقع: '+g('ds'),'الموعد المناسب: '+g('dy'),g('nt')&&'تفاصيل: '+g('nt')].filter(Boolean).join('\n');
-  $('pv').textContent=msg;$('fwa').href=wa(msg,g('to'));
+  $('pv').textContent=msg;
   try{localStorage.setItem('airplus',JSON.stringify(Object.fromEntries(F.map(i=>[i,$(i).value]))))}catch{}};
+/* زر وليس رابطًا، حتى لا يصل اسم العميل وموقعه إلى إحصائيات جوجل */
+$('fwa').onclick=()=>{gtag('event','whatsapp_click');const u=wa(msg,$('to').value),n=window.open(u,'_blank');if(n)n.opener=null;else location.href=u};
+/* عدّ ضغطات واتساب والاتصال */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="https://wa.me/"],a[href^="tel:"]');if(a)gtag('event',a.protocol==='tel:'?'call_click':'whatsapp_click')});
 $('f').oninput=form;$('f').onsubmit=e=>e.preventDefault();form();
 $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(msg);$('cp').textContent='تم النسخ'}catch{$('cp').textContent='حدد النص وانسخه'}setTimeout(()=>$('cp').textContent='انسخ الرسالة',2000)};
 document.querySelectorAll('[data-s]').forEach(a=>a.addEventListener('click',()=>{$('sv').value=a.dataset.s;form()}));
